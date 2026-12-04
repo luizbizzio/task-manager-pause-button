@@ -6,15 +6,18 @@
 
 Add a native **Pause / Resume** button next to **Run new task** in the
 Windows 11 Task Manager. Pause the list to check process details without
-constant updates.
+constant updates, even when Task Manager loses focus.
 
 ![Task Manager Pause Button](assets/task-manager-pause-button-cover.png)
 
 ## Features
 
 - Add a native **Pause / Resume** button to the **Processes** and **Details** pages.
-- Use the same XAML style as the built-in Task Manager buttons.
-- Keep the Pause / Resume state in sync when switching between pages.
+- Keep the list paused even when Task Manager loses focus.
+- Keep the Pause / Resume state in sync when switching between supported pages.
+- Resume list updates when switching to other Task Manager pages.
+- Use the same XAML style and light or dark theme as the built-in Task Manager buttons.
+- Keep Ctrl-based shortcuts working normally while the list is paused.
 - Pause list updates without suspending or stopping Windows processes.
 - Work without Windows Registry changes, extra programs, or configuration.
 
@@ -32,15 +35,24 @@ Close and reopen Task Manager if the button does not appear right away.
 2. Click **Pause** next to **Run new task** to hold the current list.
 3. Click **Resume** to start updating the list again.
 
-The mod only pauses **Task Manager's display updates**. Your apps and
+The mod only pauses **Task Manager's list updates**. Your apps and
 processes continue to run normally.
+
+## How it works
+
+The mod controls Task Manager's refresh hold directly on the Processes and
+Details pages instead of relying on the Ctrl key. This keeps the list paused
+when Task Manager loses focus, including when you use **Open file location**.
+
+It does not change the **Real time update speed** setting or interfere with
+normal Ctrl-based shortcuts.
 
 ## Compatibility and limitations
 
 - Designed for the Windows 11 Task Manager using `Windows.UI.Xaml`.
-- Detects the tested command-bar layout without relying on the display language. It can also use English/Portuguese labels or control identifiers on other layouts. The **Pause/Resume** labels remain in English.
+- Detects the tested command-bar layout without relying on the display language. It can also use English/Portuguese labels or control identifiers on other layouts. The **Pause** and **Resume** labels remain in English.
 - Uses Windhawk symbols for navigation between **Processes** and **Details**, including shared functions when present. A Windows update may change Task Manager internals or symbol availability and require a compatibility update.
-- If an icon cannot be created, the text-only **Pause/Resume** button remains usable.
+- If an icon cannot be created, the text-only **Pause / Resume** button remains usable.
 
 ## Troubleshooting
 
@@ -55,4 +67,6 @@ and relevant logs.
 
 ## Author and license
 
-**Luiz Bizzio**. Licensed under **Apache 2.0**; see [LICENSE](LICENSE).
+Created by **[Luiz Bizzio](https://github.com/luizbizzio)**. [Sponsor this project](https://github.com/sponsors/luizbizzio).
+
+Licensed under **Apache 2.0**; see [LICENSE](LICENSE).
